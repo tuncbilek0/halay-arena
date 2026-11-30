@@ -1,0 +1,11 @@
+node_modules/
+dist/
+# Calisma verileri: veritabani, yonetici sifresi, oturum imza anahtari
+data/*
+!data/.gitkeep
+.env
+*.log
+music/*
+!music/README.md
+.vite/
+coverage/

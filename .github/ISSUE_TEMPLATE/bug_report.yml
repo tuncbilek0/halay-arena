@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in HalayArena doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please don't post your admin password, API keys or real viewers' names. Simulator names are fine.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Game mode
+      options:
+        - Halay
+        - Tug of war (Halat çekme)
+        - Ankara havası
+        - Kaaba tawaf (Kâbe tavafı)
+        - Stoning of the devil (Şeytan taşlama)
+        - Sack race (Çuval yarışı)
+        - Arm wrestling (Bilek güreşi)
+        - Admin panel / not mode-specific
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Event source
+      options:
+        - Simulator
+        - Real TikTok LIVE stream
+  - type: input
+    id: env
+    attributes:
+      label: OS, Node.js version, and where the overlay runs
+      placeholder: Windows 11, Node 24.1, OBS 31 browser source
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log or browser console errors
+      render: shell

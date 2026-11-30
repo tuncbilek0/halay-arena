@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Baloo 2', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --color-ink-950: #07080d;
+  --color-ink-900: #0d0f17;
+  --color-ink-850: #12141e;
+  --color-ink-800: #181b27;
+  --color-ink-700: #232737;
+  --color-ink-600: #2f3447;
+  --color-ink-500: #4a5068;
+  --color-ink-400: #737a96;
+  --color-ink-300: #a3a9c2;
+  --color-ink-200: #cfd3e3;
+  --color-accent: #ff3b5c;
+  --color-gold: #ffc94a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Yayin ekrani: tamamen seffaf olmayan, kaydirma cubuksuz tam ekran */
+body.overlay {
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+}
+
+body.admin {
+  background: var(--color-ink-950);
+  color: var(--color-ink-200);
+  color-scheme: dark;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #2f3447;
+  border-radius: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes hud-pop {
+  0% { transform: translateY(14px) scale(0.92); opacity: 0; }
+  60% { transform: translateY(-2px) scale(1.02); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes hud-out {
+  to { transform: translateX(40px); opacity: 0; }
+}
+@keyframes hud-shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes hud-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+@keyframes hud-banner {
+  0% { transform: scale(0.6) rotate(-3deg); opacity: 0; }
+  12% { transform: scale(1.08) rotate(1deg); opacity: 1; }
+  20% { transform: scale(1) rotate(0); }
+  85% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.96); opacity: 0; }
+}
+@keyframes hud-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes hud-ticker {
+  0% { opacity: 0; transform: translateY(-10px); }
+  8% { opacity: 1; transform: translateY(0); }
+  92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.anim-pop { animation: hud-pop 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes hud-float-up {
+  0% { opacity: 0; transform: translateY(10px) scale(0.8); }
+  18% { opacity: 1; transform: translateY(-6px) scale(1.1); }
+  70% { opacity: 1; transform: translateY(-26px) scale(1); }
+  100% { opacity: 0; transform: translateY(-40px) scale(1); }
+}
+.anim-float-up { animation: hud-float-up 1.5s ease-out both; }
+.anim-out { animation: hud-out 380ms ease-in both; }
+.anim-pulse { animation: hud-pulse 1.8s ease-in-out infinite; }
+.anim-float { animation: hud-float 3s ease-in-out infinite; }
+.anim-banner { animation: hud-banner 4.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.anim-ticker { animation: hud-ticker 6s ease both; }
+.shine {
+  background-image: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: hud-shine 2.6s linear infinite;
+}
+.text-outline {
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(0, 0, 0, 0.45);
+}

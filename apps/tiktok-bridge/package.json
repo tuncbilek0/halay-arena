@@ -1,0 +1,19 @@
+{
+  "name": "@halay/tiktok-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TikTok LIVE baglanti koprusu. Ayri surec olarak calisir; tiktok-live-connector (AGPL-3.0) yalnizca bu pakette kullanilir.",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "start": "tsx src/bridge.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "tiktok-live-connector": "^2.5.0",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0"
+  }
+}
