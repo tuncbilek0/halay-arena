@@ -11,9 +11,9 @@
   },
   "dependencies": {
     "tiktok-live-connector": "^2.5.0",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0"
+    "@types/node": "^26.6.12"
   }
 }
